@@ -105,123 +105,223 @@ CREATE TABLE Table_Name (
 
 **Question 1**
 --
--- Paste Question 1 here
+
+<img width="1298" height="447" alt="Screenshot 2026-12-02 095959" src="https://github.com/user-attachments/assets/49e516f0-21f2-4a84-85d2-7faf6dc60209" />
 
 ```sql
--- Paste your SQL code below for Question 1
+INSERT INTO Customers(CustomerID, Name, Address)
+VALUES (304 ,  'Peter Parker',  'Spider St'); 
 ```
 
 **Output:**
 
-![Output1](output.png)
+
+<img width="1217" height="425" alt="Screenshot 2026-12-02 101141" src="https://github.com/user-attachments/assets/3c193120-4952-43b2-bb8d-764327d4329c" />
+
 
 **Question 2**
 ---
--- Paste Question 2 here
+<img width="1298" height="472" alt="Screenshot 2026-12-02 101256" src="https://github.com/user-attachments/assets/87ea950a-7529-41c6-8685-e65100f674b7" />
+
 
 ```sql
--- Paste your SQL code below for Question 2
+CREATE TABLE item(
+    item_id TEXT PRIMARY KEY,
+    item_desc TEXT NOT NULL,
+    rate INTEGER NOT NULL,
+    icom_id VARCHAR(4),
+    FOREIGN KEY (icom_id)
+          REFERNCES company(com_id)
+          ON UPDATE SET NULL 
+          ON DELETE SET NULL
+);
+
+
 ```
 
 **Output:**
 
-![Output2](output.png)
+<img width="1242" height="447" alt="Screenshot 2026-12-02 101733" src="https://github.com/user-attachments/assets/c66338bf-f206-4ee6-a37a-ee65e8db7c76" />
+
 
 **Question 3**
 ---
--- Paste Question 3 here
+<img width="1417" height="378" alt="Screenshot 2026-12-02 101832" src="https://github.com/user-attachments/assets/1928204e-460e-4eb5-ae1c-876ca11b4921" />
 
 ```sql
--- Paste your SQL code below for Question 3
+CREATE TABLE Shipments(
+    ShipmentID INTEGER PRIMARY KEY,
+    ShipmentDate DATE,
+    SupplierID INTEGER,
+    OrderID INTEGER,
+    FOREIGN KEY (SupplierID) REFERENCES Suppliers(SupplierID),
+    FOREIGN KEY (OrderID) REFERENCES Orders(OrderID)
+);
+
+
+
+
+
+
 ```
 
 **Output:**
 
-![Output3](output.png)
+
+<img width="1247" height="335" alt="Screenshot 2026-12-02 101846" src="https://github.com/user-attachments/assets/e2fdddf9-2ece-4dd9-9af9-57ec82c7ee82" />
+
+
 
 **Question 4**
 ---
--- Paste Question 4 here
+<img width="1226" height="611" alt="Screenshot 2026-12-02 102222" src="https://github.com/user-attachments/assets/0e201f7d-0e19-46b7-83ca-b11fcdf73b4a" />
 
 ```sql
--- Paste your SQL code below for Question 4
+ALTER TABLE Student_details
+ADD COLUMN Country TEXT;
 ```
 
 **Output:**
+<img width="1231" height="456" alt="Screenshot 2026-12-02 102256" src="https://github.com/user-attachments/assets/8ba23925-9665-4246-b54d-06b8452dedb2" />
 
-![Output4](output.png)
 
 **Question 5**
 ---
--- Paste Question 5 here
+<img width="1210" height="470" alt="Screenshot 2026-12-02 102434" src="https://github.com/user-attachments/assets/2167f823-2b2b-47e8-b92d-667d533b7b53" />
+
 
 ```sql
--- Paste your SQL code below for Question 5
+CREATE TABLE Customers(
+    CustomerID INTEGER,
+    Name TEXT,
+    Email TEXT,
+    JoinDate DATETIME
+);
+
+
+
+
+
 ```
 
 **Output:**
+<img width="1243" height="493" alt="Screenshot 2026-12-02 102445" src="https://github.com/user-attachments/assets/94294ffe-65a9-4162-90ff-1ea18484004d" />
 
-![Output5](output.png)
 
 **Question 6**
 ---
--- Paste Question 6 here
+<img width="1022" height="395" alt="Screenshot 2026-12-02 102637" src="https://github.com/user-attachments/assets/618d5cca-a6a7-4eb8-b63a-39419a313824" />
+
 
 ```sql
--- Paste your SQL code below for Question 6
+INSERT INTO Employee(EmployeeID,Name,Position,Department ,Salary)
+VALUES(2, 'John Smith', 'Developer',   'IT',         75000), 
+(3           ,'Anna Bell',   'Designer',    'Marketing',   68000);
+
 ```
+
 
 **Output:**
 
-![Output6](output.png)
+<img width="1250" height="447" alt="Screenshot 2026-12-02 102647" src="https://github.com/user-attachments/assets/b18e301e-c87f-4e22-923b-036992ed124f" />
 
 **Question 7**
 ---
--- Paste Question 7 here
+<img width="1407" height="328" alt="Screenshot 2026-12-02 102837" src="https://github.com/user-attachments/assets/e89b00a1-630c-4f02-989d-36e0bb12b023" />
 
 ```sql
--- Paste your SQL code below for Question 7
+
+CREATE TABLE Student_details_new(
+    RollNo INTEGER PRIMARY KEY,
+    Name VARCHAR(50),
+    Gender CHAR(1),
+    Subject VARCHAR(50),
+    Email VARCHAR(50),
+    MARKS INTEGER DEFAULT 0
+);
+INSERT INTO Student_details_new (RollNo, Name, Gender, Subject)
+SELECT  RollNo, Name, Gender, Subject
+FROM Student_details;
+DROP TABLE Student_details;
+ALTER TABLE Student_details_new RENAME TO Student_details;
+
+
+
+
 ```
 
 **Output:**
 
-![Output7](output.png)
+<img width="1237" height="331" alt="Screenshot 2026-12-02 102848" src="https://github.com/user-attachments/assets/8ba90dfa-1eb7-4f52-9ea9-b9eb57aea6af" />
+
+
 
 **Question 8**
 ---
--- Paste Question 8 here
+<img width="1123" height="482" alt="Screenshot 2026-12-02 103021" src="https://github.com/user-attachments/assets/33e5b565-e556-4ce5-a405-8f9c40a4ff3a" />
+
 
 ```sql
--- Paste your SQL code below for Question 8
+INSERT INTO Student_details (RollNo,Name,Gender,Subject,MARKS)
+SELECT RollNo,Name,Gender,Subject,MARKS 
+FROM Archived_students;
 ```
 
 **Output:**
+<img width="1240" height="385" alt="Screenshot 2026-12-02 103031" src="https://github.com/user-attachments/assets/0ab2612b-c0f1-4e04-9d45-ec7235aa16d2" />
 
-![Output8](output.png)
+
 
 **Question 9**
 ---
--- Paste Question 9 here
+<img width="1417" height="538" alt="Screenshot 2026-12-02 103228" src="https://github.com/user-attachments/assets/6779101e-504a-4e52-8fc8-fbb4d60eb352" />
 
 ```sql
--- Paste your SQL code below for Question 9
+CREATE TABLE products (
+    product_id INTERGER PRIMARY KEY,
+    product_name TEXT NOT NULL,
+    list_price DECIMAL(10,2) NOT NULL,
+    discount DECIMAL(10,2) NOT NULL DEFAULT 0,
+    CHECK(
+        list_price >= discount 
+        AND discount >=0
+        AND list_price >=0
+        )
+);
+
 ```
 
 **Output:**
 
-![Output9](output.png)
+<img width="1216" height="377" alt="Screenshot 2026-12-02 103242" src="https://github.com/user-attachments/assets/5789490f-d8fb-4f96-99a7-9971ce4bee4b" />
+
 
 **Question 10**
 ---
--- Paste Question 10 here
+
+<img width="1420" height="412" alt="Screenshot 2026-12-02 104812" src="https://github.com/user-attachments/assets/b7bbf1e8-13ba-49f7-90b1-31d5f7a5eb4f" />
+
 
 ```sql
--- Paste your SQL code below for Question 10
+
+CREATE TABLE Attendance (
+    AttendanceID INTEGER PRIMARY KEY,
+    EmployeeID INTEGER,
+    AttendanceDate DATE,
+    Status TEXT CHECK(Status IN ('Present', 'Absent', 'Leave')),
+    FOREIGN KEY (EmployeeID) REFERENCES Employees(EmployeeID)
+);
+
+
 ```
 
 **Output:**
+<img width="1222" height="370" alt="Screenshot 2026-12-02 104824" src="https://github.com/user-attachments/assets/baa35d6f-cc89-4e9c-85e8-7c5cdea58b0e" />
 
-![Output10](output.png)
+
+## Grade
+<img width="1368" height="78" alt="Screenshot 2026-12-02 105102" src="https://github.com/user-attachments/assets/5b578dc0-ffc8-4230-acd9-71ce905f7977" />
+
 
 
 ## RESULT
